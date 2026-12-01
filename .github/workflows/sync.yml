@@ -1,0 +1,40 @@
+name: sync-v3
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/sync.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fetch
+        run: |
+          curl -fsSL -o /tmp/src.zip https://aka.doubaocdn.com/s/Di46GIDIj9
+          curl -fsSL -o /tmp/app.apk https://aka.doubaocdn.com/s/D9IdGTWlGR
+          unzip -oq /tmp/src.zip -d .
+          git status --short | head -60
+      - name: push
+        run: |
+          git config user.name Leosley1314
+          git config user.email louxuyang4@gmail.com
+          git add -A
+          git commit -m '3.0：同步源码，无界面稳定版' || true
+          git push origin HEAD:main
+      - name: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v3.0 -y || true
+          git tag -f v3.0
+          git push -f origin v3.0 || true
+          gh release create v3.0 /tmp/app.apk --title '3.0 无界面稳定版' --notes '无界面 LSPosed 模块，开关在设置-显示页底部。图标管理点击后直达系统原生「系统界面调节工具」。详见 README 功能表与免责声明。'
