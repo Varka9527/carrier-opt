@@ -6,7 +6,7 @@ import android.content.Context;
 import android.provider.Settings;
 
 /**
- * 跳进程配置通道：走系统数据库的 system 表。
+ * 跨进程配置通道：走系统数据库的 system 表。
  *
  * 为什么不用 XSharedPreferences：Android 10 之后 App 的 shared_prefs 目录是 700、文件 600，
  * 别的 uid（SystemUI / 设置 / 拨号）根本读不到，LSPosed 的 xposedsharedprefs 在这台机器上

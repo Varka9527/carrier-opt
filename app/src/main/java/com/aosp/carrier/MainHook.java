@@ -8,6 +8,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
 import com.aosp.carrier.hooks.CarrierNameHook;
 import com.aosp.carrier.hooks.CarrierTextHook;
+import com.aosp.carrier.hooks.IconHideHook;
 import com.aosp.carrier.hooks.NetworkIconHook;
 import com.aosp.carrier.hooks.NetworkLabelHook;
 import com.aosp.carrier.hooks.ScanHook;
@@ -45,6 +46,10 @@ public class MainHook implements IXposedHookLoadPackage {
                 return "";
             }));
             ok.append(run("icon", () -> NetworkIconHook.install(lp)));
+            ok.append(run("hide", () -> {
+                IconHideHook.install(lp);
+                return "";
+            }));
             Inject.installResponder(lp.classLoader, pkg, ok.toString());
             return;
         }

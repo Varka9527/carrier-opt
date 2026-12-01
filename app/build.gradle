@@ -10,8 +10,8 @@ android {
         applicationId "com.aosp.carrier"
         minSdk 31   // 只声明支持 Android 12 及以后
         targetSdk 33
-        versionCode 4
-        versionName "2.0"
+        versionCode 27
+        versionName "3.0"
     }
 
     buildTypes {
@@ -42,4 +42,6 @@ android {
 
 dependencies {
     compileOnly 'de.robv.android.xposed:api:82'
+    // 图标管理子页用系统设置自带的 androidx.preference，不打进包里
+    compileOnly 'androidx.preference:preference:1.2.1'
 }

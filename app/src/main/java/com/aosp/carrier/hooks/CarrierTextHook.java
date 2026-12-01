@@ -18,7 +18,7 @@ import com.aosp.carrier.Prefs;
 
 /**
  * 锁屏运营商文本的分隔符：类原生是两个运营商名中间一条横线 "中国电信 — 中国联通"，
- * 按小米的做法改成垒线 "中国电信 | 中国联通"。
+ * 按小米的做法改成竖线 "中国电信 | 中国联通"。
  *
  * 这段文本不是读 string 资源，而是运行时拼好的，所以在 TextView#setText 之前改参数。
  * 只在文本里同时出现两个运营商名时才动，避免误伤通知标题里的横线。
@@ -27,7 +27,7 @@ public final class CarrierTextHook {
 
     /**
      * 全称 + 简称 + 英文两套。英文这套是给「关掉运营商汉化」的情况兜底的：
-     * 汉化关掉时锁屏是 "China Mobile — China Unicom"，只认中文名的话垒线不会生效。
+     * 汉化关掉时锁屏是 "China Mobile — China Unicom"，只认中文名的话竖线不会生效。
      * 英文只收完整名称和 CMCC 这类不会撞车的缩写，两个字母的 CU/CT 不收，
      * 免得把 "ACTION"、"CT" 之类正文误判成运营商。
      */
@@ -113,7 +113,7 @@ public final class CarrierTextHook {
             XposedBridge.hookMethod(target, new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam param) {
-                    // SystemUI 的每一次 setText 都会走到这里，任何异常外泄都可能拖姓
+                    // SystemUI 的每一次 setText 都会走到这里，任何异常外泄都可能拖垮
                     // 整个界面进程（表现出来就是状态栏消失、锁屏重来、甚至反复重启），
                     // 所以整段逻辑一律吞掉异常，最坏情况只是这一条文本没被替换。
                     try {
@@ -159,12 +159,12 @@ public final class CarrierTextHook {
     }
 
     /**
-     * 把「运营商A <任意符号> 运营商B」中间的符号段整体换成一个垒线。
+     * 把「运营商A <任意符号> 运营商B」中间的符号段整体换成一个竖线。
      * 不依赖具体分隔符字符（横线有 em/en/全角/连字符/多个叠加等很多变体），
      * 只要两个运营商名之间是纯符号或空格，就一律统一。
      *
-     * 返回 null 表示不需要改；返回 String 是纯字符垒线（兼容模式），
-     * 返回 Spannable 是把 '|' 换成 {@link BarSpan} 画出来的细垒线（默认）。
+     * 返回 null 表示不需要改；返回 String 是纯字符竖线（兼容模式），
+     * 返回 Spannable 是把 '|' 换成 {@link BarSpan} 画出来的细竖线（默认）。
      */
     private static CharSequence fix(String s, TextView tv, boolean asChar) {
         // 带冒号/逗号的基本是通知摘要（"中国移动：您的余额…"），不是锁屏运营商行，直接放过
@@ -254,7 +254,7 @@ public final class CarrierTextHook {
         return withBars(out, tv);
     }
 
-    /** 把每个 '|' 换成一条画出来的细垒线：1dp 宽、左右各 4dp 留白，颜色跟文字色走 */
+    /** 把每个 '|' 换成一条画出来的细竖线：1dp 宽、左右各 4dp 留白，颜色跟文字色走 */
     private static CharSequence withBars(String out, TextView tv) {
         SpannableString span = new SpannableString(out);
         int width = Math.max(1, (int) (1f * tv.getResources().getDisplayMetrics().density));
@@ -268,7 +268,7 @@ public final class CarrierTextHook {
     }
 
     /**
-     * 用 ReplacementSpan 画垒线。替代字符的好处：粗细与上下留白固定（不随字体变），
+     * 用 ReplacementSpan 画竖线。替代字符的好处：粗细与上下留白固定（不随字体变），
      * 高度按字体度量取 60%，颜色直接用 TextView 传进来的 paint，浅色/深色主题都能自适应。
      */
     private static final class BarSpan extends ReplacementSpan {

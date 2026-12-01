@@ -49,6 +49,25 @@ public final class CarrierNames {
             return BROADNET;
         }
 
+        // 虚拟运营商（MVNO）：SPN 通常写成宿主运营商名，这里的名字来自网络侧广播
+        if (n.contains("MIMOBILE") || n.contains("小米移动")) {
+            return "小米移动";
+        }
+        if (n.contains("SNAILMOBILE") || n.contains("蜗牛移动")) {
+            return "蜗牛移动";
+        }
+        if (n.contains("ALITELECOM") || n.contains("阿里通信")) {
+            return "阿里通信";
+        }
+        if (n.contains("JDMOBILE") || n.contains("京东通信")) {
+            return "京东通信";
+        }
+        if (n.contains("TIANYIN") || n.contains("天音移动")) {
+            return "天音移动";
+        }
+        if (n.contains("FREEDON") || n.contains("分享通信")) {
+            return "分享通信";
+        }
         // 中国移动：46000 / 46002 / 46004 / 46007 / 46008
         if (n.contains("CHINAMOBILE") || n.equals("CMCC") || n.contains("中国移动")
                 || n.startsWith("46000") || n.startsWith("46002")
