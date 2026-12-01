@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -25,8 +25,8 @@ jobs:
       - name: Build release APK
         run: gradle :app:assembleRelease --console=plain
 
-      - name: Upload APK
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: carrier-opt-apk
+          name: carrier-opt
           path: app/build/outputs/apk/release/app-release.apk

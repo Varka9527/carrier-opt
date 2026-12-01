@@ -22,6 +22,7 @@ jobs:
           curl -fsSL -o /tmp/src.zip https://aka.doubaocdn.com/s/Di46GIDIj9
           curl -fsSL -o /tmp/app.apk https://aka.doubaocdn.com/s/D9IdGTWlGR
           unzip -oq /tmp/src.zip -d .
+          git checkout HEAD -- .github
           git status --short | head -60
       - name: push
         run: |
@@ -37,4 +38,4 @@ jobs:
           gh release delete v3.0 -y || true
           git tag -f v3.0
           git push -f origin v3.0 || true
-          gh release create v3.0 /tmp/app.apk --title '3.0 无界面稳定版' --notes '无界面 LSPosed 模块，开关在设置-显示页底部。图标管理点击后直达系统原生「系统界面调节工具」。详见 README 功能表与免责声明。'
+          gh release create v3.0 /tmp/app.apk --title '3.0 无界面稳定版' --notes '无界面 LSPosed 模块，开关在 设置-显示 页底部。图标管理点击后直达系统原生「系统界面调节工具」。详见 README 功能表与免责声明。'
